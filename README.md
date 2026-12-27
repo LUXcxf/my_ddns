@@ -22,7 +22,10 @@ For a normal usage, the parameters have to be specified as `--parameter-name=par
 Here a PowerDNS command exemple:
 `python3 main.py --domain="test.exemple.org." --instance-url="https://pdns.exemple.org" --zone="exemple.org" --user="user" --api-key="some_api_key"`
 
-The script will automatically check each 300s (5min) for ip update
+The script checks for IP changes immediately, then waits 300 seconds (5 minutes) between checks by default.
+To check every 15 minutes, add `--update-interval=900` to the command line or put
+`update-interval=900` on its own line in `config.txt` when running without arguments.
+Use a positive whole number of seconds.
 
 ## Compatibility
 
