@@ -42,6 +42,13 @@ def main():
 
         parameters = parse_params(params)
 
+    try:
+        update_interval = int(parameters.pop('update-interval', '300'))
+        if update_interval <= 0:
+            raise ValueError
+    except ValueError:
+        sys.exit('update-interval must be a positive integer in seconds')
+
     # Set connector independant vars
     domain = str(parameters.get('domain'))
     file = str(parameters.get('file'))
@@ -118,7 +125,7 @@ def main():
 
             should_update_dns = False
 
-        time.sleep(300)
+        time.sleep(update_interval)
 
 
 if __name__ == "__main__":
