@@ -1,0 +1,18 @@
+[Unit]
+Description=my_ddns dynamic DNS updater
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=my_ddns
+Group=my_ddns
+WorkingDirectory=/etc/my_ddns
+ExecStart=/usr/bin/python3 -u /opt/my_ddns/main.py
+Restart=on-failure
+RestartSec=30s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
